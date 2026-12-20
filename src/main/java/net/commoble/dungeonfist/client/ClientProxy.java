@@ -1,5 +1,6 @@
 package net.commoble.dungeonfist.client;
 
+import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import net.commoble.dungeonfist.DungeonFist;
@@ -7,8 +8,10 @@ import net.commoble.dungeonfist.attachment.PortalTimer;
 import net.commoble.dungeonfist.block.entity.DungeonPortalBlockEntity;
 import net.commoble.dungeonfist.block.entity.PortalGeneratorBlockEntity;
 import net.commoble.dungeonfist.client.particle.DungeonPortalParticle.DungeonPortalParticleProvider;
+import net.commoble.dungeonfist.client.particle.DungeonPortalParticleOptions;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -24,29 +27,34 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
-import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
-import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.client.event.RenderHudLayerEvent;
+import net.neoforged.neoforge.client.gui.VanillaHudLayers;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister.ParticleProviders;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
+@Mod(value=DungeonFist.MODID, dist=Dist.CLIENT)
 @EventBusSubscriber(modid=DungeonFist.MODID, value=Dist.CLIENT)
 public final class ClientProxy
 {
-	private ClientProxy() {}
+	public ClientProxy() {}
 
 	public static final BlockEntityTicker<DungeonPortalBlockEntity> DUNGEON_PORTAL_TICKER = ClientProxy::dungeonPortalBlockEntityClientTick;
 	public static final BlockEntityTicker<PortalGeneratorBlockEntity> PORTAL_GENERATOR_TICKER = ClientProxy::portalGeneratorBlockEntityClientTick;
+
+	private static final ParticleProviders PARTICLE_PROVIDERS = DungeonFist.defreg(DependentDeferredRegister::createParticleProviders);
+	
+	public static final DeferredHolder<ParticleProvider<?>, ParticleProvider<@NonNull DungeonPortalParticleOptions>> DUNGEON_PORTAL_PARTICLE_PROVIDER = PARTICLE_PROVIDERS
+		.registerSpriteRegistration(
+			DungeonFist.DUNGEON_PORTAL_PARTICLE_TYPE,
+			DungeonPortalParticleProvider::new); 
 	
 	private static @Nullable LocalPlayer player()
 	{
 		Minecraft mc = Minecraft.getInstance();
 		return mc.player;
-	}
-	
-	@SubscribeEvent
-	public static void onRegisterParticleProviders(RegisterParticleProvidersEvent event)
-	{
-		event.registerSpriteSet(DungeonFist.DUNGEON_PORTAL_PARTICLE_TYPE.get(), DungeonPortalParticleProvider::new);
 	}
 	
 	@SubscribeEvent
@@ -62,9 +70,9 @@ public final class ClientProxy
 	}
 	
 	@SubscribeEvent
-	public static void onRenderGuiLayerPre(RenderGuiLayerEvent.Pre event)
+	public static void onRenderGuiLayerPre(RenderHudLayerEvent.Pre event)
 	{
-		if (event.getName().equals(VanillaGuiLayers.CAMERA_OVERLAYS))
+		if (event.getName().equals(VanillaHudLayers.CAMERA_OVERLAYS))
 		{
 			@Nullable LocalPlayer player = Minecraft.getInstance().player;
 			if (player == null)
@@ -79,12 +87,12 @@ public final class ClientProxy
 			Level level = player.level();
 			if (level.getBlockEntity(timer.portalPos()) instanceof DungeonPortalBlockEntity portal)
 			{
+				GuiGraphicsExtractor graphics = event.getGuiGraphics();
 				float maxPortalTicks = 80F;
-				float partialPortalTicks = event.getPartialTick().getGameTimeDeltaTicks() + (float)portalTicks;
+				float partialPortalTicks = graphics.partialTicks() + (float)portalTicks;
 				float multiplier = partialPortalTicks / maxPortalTicks;
 				
 				// do the overlay
-				GuiGraphicsExtractor graphics = event.getGuiGraphics();
 				int width = graphics.guiWidth();
 				int height = graphics.guiHeight();
 //				float red = 0.1F * multiplier + 0.8F;

@@ -29,7 +29,7 @@ public class ReturnPointSaveData extends SavedData
 		return CODEC;
 	}
 	
-	public static final SavedDataType<ReturnPointSaveData> TYPE = new SavedDataType<>(ID, ReturnPointSaveData::create, ReturnPointSaveData::codec);
+	public static final SavedDataType<ReturnPointSaveData> TYPE = new SavedDataType<>(ID, ReturnPointSaveData::new, ReturnPointSaveData.CODEC);
 
 	public static ReturnPointSaveData getOrCreate(ServerLevel level)
 	{
@@ -62,10 +62,5 @@ public class ReturnPointSaveData extends SavedData
 	{
 		this.returnPoint = Optional.of(returnPoint);
 		this.setDirty();
-	}
-	
-	public static ReturnPointSaveData create(@Nullable ServerLevel level)
-	{
-		return new ReturnPointSaveData();
 	}
 }

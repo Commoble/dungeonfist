@@ -10,7 +10,7 @@ import net.commoble.dungeonfist.DungeonFist;
 import net.commoble.dungeonfist.block.DungeonPortalBlock;
 import net.commoble.dungeonfist.client.particle.DungeonPortalParticleOptions;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -129,7 +129,7 @@ public class DungeonPortalBlockEntity extends BlockEntity
 	}
 
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider provider)
+	public CompoundTag getUpdateTag(HolderGetter.Provider provider)
 	{
         CompoundTag tag;
         try (ProblemReporter.ScopedCollector reporter = new ProblemReporter.ScopedCollector(this.problemPath(), LOGGER)) {

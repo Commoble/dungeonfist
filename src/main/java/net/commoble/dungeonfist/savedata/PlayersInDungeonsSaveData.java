@@ -6,8 +6,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
-import org.jspecify.annotations.Nullable;
-
 import com.mojang.serialization.Codec;
 
 import net.commoble.dungeonfist.DungeonFist;
@@ -16,7 +14,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
@@ -32,7 +29,7 @@ import net.minecraft.world.level.saveddata.SavedDataType;
 public class PlayersInDungeonsSaveData extends SavedData
 {
 	public static final Identifier ID = DungeonFist.id("return_point");
-	public static final SavedDataType<PlayersInDungeonsSaveData> TYPE = new SavedDataType<>(ID, PlayersInDungeonsSaveData::create, PlayersInDungeonsSaveData::codec);
+	public static final SavedDataType<PlayersInDungeonsSaveData> TYPE = new SavedDataType<>(ID, PlayersInDungeonsSaveData::create, PlayersInDungeonsSaveData.CODEC);
 	public static final Codec<PlayersInDungeonsSaveData> CODEC = Codec.unboundedMap(UUIDUtil.STRING_CODEC, ResourceKey.codec(Registries.DIMENSION))
 		.xmap(PlayersInDungeonsSaveData::new, PlayersInDungeonsSaveData::dungeonsByPlayer);
 	
@@ -77,12 +74,7 @@ public class PlayersInDungeonsSaveData extends SavedData
 		return this.keyCache.contains(dungeonKey);
 	}
 	
-	public static Codec<PlayersInDungeonsSaveData> codec(@Nullable ServerLevel level)
-	{
-		return CODEC;
-	}
-	
-	public static PlayersInDungeonsSaveData create(@Nullable ServerLevel level)
+	public static PlayersInDungeonsSaveData create()
 	{
 		return new PlayersInDungeonsSaveData(new HashMap<>());
 	}

@@ -1,13 +1,9 @@
 package net.commoble.dungeonfist.datagen;
 
-import java.util.stream.Collectors;
-
 import net.commoble.dungeonfist.DungeonFistBiomes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BiomeDefaultFeatures;
 import net.minecraft.data.worldgen.BootstrapContext;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biome.BiomeBuilder;
 import net.minecraft.world.level.biome.BiomeGenerationSettings;

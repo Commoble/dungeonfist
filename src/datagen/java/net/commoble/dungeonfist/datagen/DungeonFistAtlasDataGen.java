@@ -16,7 +16,7 @@ public final class DungeonFistAtlasDataGen
 	
 	static void gatherData(GatherDataEvent event)
 	{
-		event.addProvider(new SpriteSourceProvider(event.getGenerator().getPackOutput(), event.getWorldLookupProvider(), DungeonFist.MODID) {
+		event.addProvider((packOutput, registries) -> new SpriteSourceProvider(packOutput, registries) {
 			@Override
 			protected void gather()
 			{

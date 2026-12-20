@@ -26,12 +26,12 @@ public class TagProvider<T> extends TagsProvider<T>
 
 	public static <T> TagProvider<T> createAndAdd(GatherDataEvent event, ResourceKey<Registry<T>> registry)
 	{
-		return event.createProvider((output, future) -> new TagProvider<>(output, registry, future, event.getModContainer().getModId()));		
+		return event.addProvider((output, future) -> new TagProvider<>(output, registry, future));		
 	}
 
-	protected TagProvider(PackOutput output, ResourceKey<Registry<T>> registry, CompletableFuture<HolderLookup.Provider> holders, String modId)
+	protected TagProvider(PackOutput output, ResourceKey<Registry<T>> registry, CompletableFuture<HolderLookup.Provider> holders)
 	{
-		super(output, registry, holders, modId);
+		super(output, registry, holders);
 	}
 
 	public TagBuilder getOrCreateRawBuilder(TagKey<T> tagKey)

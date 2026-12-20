@@ -20,7 +20,7 @@ public final class DungeonFistLangDataGen
 	
 	static void gatherData(GatherDataEvent event)
 	{
-		LanguageProvider lang = new LanguageProvider(event.getGenerator().getPackOutput(), DungeonFist.MODID, "en_us")
+		event.addProvider(output -> new LanguageProvider(output, "en_us")
 		{
 			@Override
 			protected void addTranslations()
@@ -101,8 +101,7 @@ public final class DungeonFistLangDataGen
 				this.add(String.format("enchantment.dungeonfist.%s", path), getCleanName(path));
 			}
 			
-		};
-		event.addProvider(lang);
+		});
 	}
 	
 	private static String getCleanName(Identifier id)

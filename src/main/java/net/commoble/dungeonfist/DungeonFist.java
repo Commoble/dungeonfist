@@ -73,14 +73,14 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.PressurePlateBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement;
 import net.minecraft.world.level.levelgen.structure.templatesystem.PosRuleTestType;
-import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTestType;
+import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -113,7 +113,7 @@ public class DungeonFist
 	public static final DeferredRegister<ParticleType<?>> PARTICLE_TYPES = defreg(Registries.PARTICLE_TYPE);
 	public static final DeferredRegister<PoiType> POIS = defreg(Registries.POINT_OF_INTEREST_TYPE);
 	public static final DeferredRegister<PosRuleTestType<?>> POS_RULE_TEST_TYPES = defreg(Registries.POS_RULE_TEST);
-	public static final DeferredRegister<RuleTestType<?>> RULE_TESTS = defreg(Registries.RULE_TEST);
+	public static final DeferredRegister<MapCodec<? extends RuleTest>> RULE_TESTS = defreg(Registries.RULE_TEST_TYPE);
 	public static final DeferredRegister<MapCodec<? extends StructurePlacement>> STRUCTURE_PLACEMENT_TYPES = defreg(Registries.STRUCTURE_PLACEMENT);
 	public static final DeferredRegister<MapCodec<? extends StructureProcessor>> STRUCTURE_PROCESSORS = defreg(Registries.STRUCTURE_PROCESSOR);
 	public static final DeferredRegister<TicketType> TICKET_TYPES = defreg(Registries.TICKET_TYPE);
@@ -189,7 +189,7 @@ public class DungeonFist
 			.noOcclusion()
             .strength(-1.0F, 3600000.0F)
             .noLootTable()
-            .sound(SoundType.GLASS)
+            .sound(BlockSoundSets.GLASS)
             .lightLevel(state -> 15)
             .pushReaction(PushReaction.IMMOVEABLE)
 		);
@@ -221,7 +221,7 @@ public class DungeonFist
 			.noOcclusion()
             .strength(-1.0F, 3600000.0F)
             .noLootTable()
-            .sound(SoundType.GLASS)
+            .sound(BlockSoundSets.GLASS)
             .lightLevel(state -> 15)
             .pushReaction(PushReaction.IMMOVEABLE)
 		);
@@ -262,7 +262,7 @@ public class DungeonFist
 	
 	public static final DeferredHolder<PosRuleTestType<?>, PosRuleTestType<HeightRangePosRuleTest>> HEIGHT_RANGE_POS_RULE_TEST = POS_RULE_TEST_TYPES.register("height_range", () -> () -> HeightRangePosRuleTest.CODEC);
 	
-	public static final DeferredHolder<RuleTestType<?>, RuleTestType<RandomRuleTest>> RANDOM_RULE_TEST = RULE_TESTS.register("random", () -> () -> RandomRuleTest.CODEC);
+	public static final DeferredHolder<MapCodec<? extends RuleTest>, MapCodec<RandomRuleTest>> RANDOM_RULE_TEST = RULE_TESTS.register("random", () -> RandomRuleTest.CODEC);
 	
 	public static final DeferredHolder<MapCodec<? extends StructurePlacement>, MapCodec<OriginStructurePlacement>> ORIGIN_STRUCTURE_PLACEMENT_TYPE = STRUCTURE_PLACEMENT_TYPES.register("origin", () -> OriginStructurePlacement.CODEC);
 	
@@ -302,12 +302,12 @@ public class DungeonFist
 		PIECE_FILLER_TYPES.register("pillar", () -> PillarPieceFiller.CODEC);
 	}
 
-	private static <T> DeferredRegister<T> defreg(ResourceKey<Registry<T>> registryKey)
+	public static <T> DeferredRegister<T> defreg(ResourceKey<Registry<T>> registryKey)
 	{
 		return defreg(modid -> DeferredRegister.create(registryKey, modid));
 	}
 	
-	private static <T, R extends DeferredRegister<T>> R defreg(Function<String, R> regFactory)
+	public static <T, R extends DeferredRegister<T>> R defreg(Function<String, R> regFactory)
 	{
 		R register = regFactory.apply(MODID);
 		register.register(Objects.requireNonNull(ModList.get().getModContainerById(MODID).get().getEventBus()));

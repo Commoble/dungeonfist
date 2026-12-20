@@ -3,14 +3,12 @@ package net.commoble.dungeonfist.rule_test;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 
-import net.commoble.dungeonfist.DungeonFist;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
-import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTestType;
 
-public class RandomRuleTest extends RuleTest
+public class RandomRuleTest implements RuleTest
 {
 	public static final MapCodec<RandomRuleTest> CODEC = Codec.DOUBLE
 		.xmap(RandomRuleTest::new, RandomRuleTest::probability)
@@ -31,8 +29,8 @@ public class RandomRuleTest extends RuleTest
 	}
 
 	@Override
-	protected RuleTestType<?> getType()
+	public MapCodec<? extends RuleTest> codec()
 	{
-		return DungeonFist.RANDOM_RULE_TEST.get();
+		return CODEC;
 	}
 }
