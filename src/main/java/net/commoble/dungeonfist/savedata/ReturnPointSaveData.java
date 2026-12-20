@@ -2,8 +2,6 @@ package net.commoble.dungeonfist.savedata;
 
 import java.util.Optional;
 
-import org.jspecify.annotations.Nullable;
-
 import com.mojang.serialization.Codec;
 
 import net.commoble.dungeonfist.DungeonFist;
@@ -23,11 +21,6 @@ public class ReturnPointSaveData extends SavedData
 		.optionalFieldOf("return_point")
 		.xmap(ReturnPointSaveData::new, ReturnPointSaveData::returnPoint)
 		.codec();
-	
-	public static Codec<ReturnPointSaveData> codec(@Nullable ServerLevel level)
-	{
-		return CODEC;
-	}
 	
 	public static final SavedDataType<ReturnPointSaveData> TYPE = new SavedDataType<>(ID, ReturnPointSaveData::new, ReturnPointSaveData.CODEC);
 

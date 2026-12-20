@@ -29,9 +29,9 @@ import net.minecraft.world.level.saveddata.SavedDataType;
 public class PlayersInDungeonsSaveData extends SavedData
 {
 	public static final Identifier ID = DungeonFist.id("return_point");
-	public static final SavedDataType<PlayersInDungeonsSaveData> TYPE = new SavedDataType<>(ID, PlayersInDungeonsSaveData::create, PlayersInDungeonsSaveData.CODEC);
 	public static final Codec<PlayersInDungeonsSaveData> CODEC = Codec.unboundedMap(UUIDUtil.STRING_CODEC, ResourceKey.codec(Registries.DIMENSION))
 		.xmap(PlayersInDungeonsSaveData::new, PlayersInDungeonsSaveData::dungeonsByPlayer);
+	public static final SavedDataType<PlayersInDungeonsSaveData> TYPE = new SavedDataType<>(ID, PlayersInDungeonsSaveData::create, PlayersInDungeonsSaveData.CODEC);
 	
 	private final Map<UUID, ResourceKey<Level>> dungeonsByPlayer;
 	public Map<UUID, ResourceKey<Level>> dungeonsByPlayer() { return this.dungeonsByPlayer; }
